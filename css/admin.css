@@ -1,0 +1,163 @@
+/* ======== CSS CHO TRANG ADMIN ======== */
+
+/* Header riêng cho admin */
+.admin-header {
+    border-bottom: 1px solid #333;
+}
+.admin-header .header-username {
+    color: var(--primary-color);
+    margin-right: 15px;
+}
+
+/* Layout chính của trang admin */
+.admin-page {
+    padding-top: 30px;
+    padding-bottom: 30px;
+}
+.admin-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    gap: 30px; /* Khoảng cách giữa sidebar và content */
+}
+
+/* --- 1. Sidebar (Menu trái) --- */
+.admin-sidebar {
+    width: 250px; /* Cố định chiều rộng */
+    flex-shrink: 0; /* Không bị co lại */
+    background-color: #111;
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid #333;
+    height: fit-content; /* Chiều cao vừa bằng nội dung */
+}
+
+.admin-nav ul {
+    display: flex;
+    flex-direction: column; /* Menu xếp dọc */
+    gap: 10px;
+}
+
+.admin-nav a {
+    display: block;
+    padding: 12px 15px;
+    color: var(--secondary-color);
+    font-weight: 500;
+    border-radius: 5px;
+    transition: all 0.2s ease;
+}
+.admin-nav a:hover {
+    background-color: #222;
+}
+.admin-nav a.active {
+    background-color: var(--primary-color);
+    color: var(--background-color);
+    font-weight: 700;
+}
+
+/* --- 2. Content (Nội dung phải) --- */
+.admin-content {
+    flex-grow: 1; /* Chiếm hết phần còn lại */
+    min-width: 0; /* Fix lỗi flexbox bị tràn */
+}
+
+/* Ẩn tất cả các tab đi */
+.admin-tab-content {
+    display: none;
+    background-color: #111;
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid #333;
+}
+/* Hiện tab đang active */
+.admin-tab-content.active {
+    display: block;
+}
+
+.admin-tab-content h2 {
+    color: var(--primary-color);
+    margin-bottom: 25px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #333;
+}
+
+/* --- Form (Thêm/Sửa) --- */
+.form-container {
+    background-color: #1c1c1c;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 30px;
+}
+.form-container h3 {
+    margin-bottom: 15px;
+    color: #eee;
+}
+/* (Tận dụng CSS .form-group từ style.css) */
+.form-container .btn-secondary.hidden {
+    display: none;
+}
+
+/* --- Bảng (Table) --- */
+table {
+    width: 100%;
+    border-collapse: collapse; /* Gộp đường viền */
+    margin-top: 20px;
+}
+
+table th, table td {
+    padding: 12px 10px;
+    text-align: left;
+    border-bottom: 1px solid #333;
+    font-size: 14px;
+    vertical-align: middle;
+}
+
+table th {
+    background-color: #222;
+    color: var(--primary-color);
+    text-transform: uppercase;
+    font-size: 12px;
+}
+
+table td {
+    color: #ccc;
+}
+
+table tr:hover {
+    background-color: #1c1c1c;
+}
+
+/* Các nút hành động trong bảng */
+.action-btn {
+    padding: 5px 8px;
+    font-size: 12px;
+    margin-right: 5px;
+    cursor: pointer;
+    border: none;
+    border-radius: 3px;
+    color: #000;
+}
+.btn-edit { background-color: var(--primary-color); }
+.btn-delete { background-color: #ff6b6b; } /* Đỏ */
+.btn-lock { background-color: #aaa; } /* Xám */
+.btn-unlock { background-color: #82c91e; } /* Xanh lá */
+.btn-process { background-color: #4dabf7; } /* Xanh dương */
+
+/* Ảnh sản phẩm trong bảng */
+.table-product-image {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 5px;
+    border: 1px solid #333;
+}
+
+/* Select chọn trạng thái đơn hàng */
+.order-status-select {
+    padding: 5px;
+    background-color: #333;
+    color: #fff;
+    border: 1px solid #555;
+    border-radius: 4px;
+}
