@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ICONIC | Street Urban Style</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <header id="header-container" class="navbar"></header>
+
+  <main>
+    <section id="page-home" class="page-section">
+      <section class="hero">
+        <div class="overlay"></div>
+        <div class="hero-content">
+          <div class="tag">BỘ SƯU TẬP MỚI 2025</div>
+          <h1><span class="white">STREET</span><br><span class="yellow">URBAN</span><br><span class="white">ICONIC</span></h1>
+          <p>Khám phá phong cách thời trang đường phố đầy cá tính. Thiết kế độc đáo, chất liệu cao cấp, định hình xu hướng urban hiện đại.</p>
+          <div class="buttons">
+            <a href="#/products" class="btn primary">MUA NGAY <i class="fas fa-arrow-right"></i></a>
+            <a href="#/products" class="btn secondary">XEM BỘ SƯU TẬP</a>
+          </div>
+        </div>
+        <div class="scroll-down"><i class="fas fa-mouse"></i></div>
+      </section>
+      <section class="trends-section">
+        <div class="trends-header">
+          <span class="section-tag">Lookbook 2025</span>
+          <h2>Phong Cách <span class="text-yellow">Đường Phố</span></h2>
+          <p>Khám phá cảm hứng từ những bộ trang phục streetwear iconic, kết hợp hoàn hảo giữa thời trang và văn hóa đô thị.</p>
+        </div>
+        <div class="trends-grid">
+          <a href="#/products" class="trend-card"><img src="images/urban-force.jpg" alt="Urban Force"><div class="trend-card-overlay"><h3>URBAN FORCE</h3></div></a>
+          <a href="#/products" class="trend-card"><img src="images/neo-street.jpg" alt="Neo-Street"><div class="trend-card-overlay"><h3>NEO-STREET</h3></div></a>
+          <a href="#/products" class="trend-card"><img src="images/mono-blade.jpg" alt="Mono Blade"><div class="trend-card-overlay"><h3>MONO BLADE</h3></div></a>
+        </div>
+      </section>
+
+      <section class="featured-products">
+        <h2>SẢN PHẨM NỔI BẬT</h2>
+        <div class="product-grid">
+          <div class="product-card">
+            <img src="images/product1.jpg" alt="Sản phẩm 1">
+            <h3>ICONIC Urban Tee</h3>
+            <p id="featured-price-SP001">...Loading...</p>
+            <a href="#/product/SP001" class="btn-buy">XEM CHI TIẾT</a>
+          </div>
+          <div class="product-card">
+            <img src="images/product2.jpg" alt="Sản phẩm 2">
+            <h3>Street Cargo Pants</h3>
+            <p id="featured-price-SP005">...Loading...</p>
+            <a href="#/product/SP005" class="btn-buy">XEM CHI TIẾT</a>
+          </div>
+          <div class="product-card">
+            <img src="images/product3.jpg" alt="Sản phẩm 3">
+            <h3>Varsity Jacket "The Original"</h3>
+            <p id="featured-price-SP008">...Loading...</p>
+            <a href="#/product/SP008" class="btn-buy">XEM CHI TIẾT</a>
+          </div>
+          <div class="product-card">
+            <img src="images/product4.jpg" alt="Sản phẩm 4">
+            <h3>ICONIC Logo Cap</h3>
+            <p id="featured-price-SP011">...Loading...</p>
+            <a href="#/product/SP011" class="btn-buy">XEM CHI TIẾT</a>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <section id="page-products" class="page-section content-page" style="display: none;">
+      <div class="container">
+        <div class="page-header">
+          <h1>Bộ sưu tập</h1>
+          <div class="breadcrumbs"><a href="#/home">Trang chủ</a> / <span>Bộ sưu tập</span></div>
+        </div>
+        <div class="filters-container">
+          <form id="search-form-basic" class="filter-box">
+            <input type="text" id="search-input" placeholder="Tìm kiếm tên sản phẩm...">
+            <button type="submit" class="btn btn-primary">Tìm</button>
+          </form>
+          <form id="search-form-advanced" class="filter-box">
+            <select id="filter-category"></select>
+            <input type="number" id="filter-price-min" placeholder="Giá từ">
+            <input type="number" id="filter-price-max" placeholder="Giá đến">
+            <input type="hidden" id="filter-name">
+            <button type="submit" class="btn btn-secondary">Lọc</button>
+          </form>
+        </div>
+        <p id="search-result-message"></p>
+        <div id="product-grid" class="product-grid"></div>
+        <div id="pagination-container" class="pagination"></div>
+      </div>
+    </section>
+
+    <section id="page-detail" class="page-section content-page" style="display: none;">
+      <div class="container">
+        <div class="page-header">
+          <div class="breadcrumbs"><a href="#/home">Trang chủ</a> / <a href="#/products">Bộ sưu tập</a> / <span id="bc-product-name">...</span></div>
+        </div>
+        <div id="product-detail-content" class="product-detail-layout"></div>
+      </div>
+    </section>
+
+    <section id="page-cart" class="page-section content-page" style="display: none;">
+      <div class="container">
+        <div class="page-header"><h1>Giỏ hàng</h1></div>
+        <div id="cart-login-message" class="cart-message hidden">
+          <p>Vui lòng đăng nhập để xem giỏ hàng.</p>
+          <button id="cart-login-btn" class="btn btn-primary">Đăng nhập ngay</button>
+        </div>
+        <div id="cart-empty-message" class="cart-message hidden">
+          <p>Giỏ hàng của bạn đang trống.</p>
+          <a href="#/products" class="btn btn-primary">Tiếp tục mua sắm</a>
+        </div>
+        <div id="cart-content" class="cart-layout hidden">
+          <div id="cart-items-list" class="cart-items"></div>
+          <div class="cart-summary">
+            <h3>Tổng cộng</h3>
+            <div class="summary-row"><span>Tạm tính</span><span id="summary-subtotal">0 đ</span></div>
+            <div class="summary-row total"><span>Thành tiền</span><span id="summary-total">0 đ</span></div>
+            <button id="checkout-btn" class="btn btn-primary btn-full">Tiến hành thanh toán</button>
+Â         </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="page-checkout" class="page-section content-page" style="display: none;">
+      <div class="container">
+        <div class="page-header"><h1>Thanh toán</h1></div>
+        <div class="checkout-layout">
+          <form id="checkout-form" class="checkout-form">
+            <h3>Thông tin nhận hàng</h3>
+            <div class="form-group"><label for="shipping-name">Họ và tên (*)</label><input type="text" id="shipping-name"></div>
+            <div class="form-group"><label for="shipping-phone">Số điện thoại (*)</label><input type="tel" id="shipping-phone"></div>
+            <div class="form-group"><label for="shipping-address">Địa chỉ (*)</label><input type="text" id="shipping-address"></div>
+            <div class="form-group-checkbox"><input type="checkbox" id="use-account-address"><label for="use-account-address">Sử dụng thông tin tài khoản</label></div>
+            <h3>Phương thức thanh toán</h3>
+            <div class="form-group-radio"><input type="radio" id="payment-cod" name="payment-method" value="cod" checked><label for="payment-cod">Thanh toán khi nhận hàng (COD)</label></div>
+            <div class="form-group-radio"><input type="radio" id="payment-bank" name="payment-method" value="bank"><label for="payment-bank">Chuyển khoản ngân hàng</label></div>
+            <div id="bank-info" class="bank-info hidden">
+              <p>Vui lòng chuyển khoản đến STK:</p>
+              <p><strong>0123456789 - NGUYEN VAN A</strong></p>
+              <p>(Chúng tôi sẽ liên hệ xác nhận ngay)</p>
+            </div>
+          </form>
+          <div class="checkout-summary">
+            <h3>Đơn hàng của bạn</h3>
+            <div id="summary-items-list"></div>
+            <div class="summary-row"><span>Tạm tính</span><span id="summary-subtotal-checkout">0 đ</span></div>
+            <div class="summary-row total"><span>Tổng cộng</span><span id="summary-total-checkout">0 đ</span></div>
+            <button id="place-order-btn" class="btn btn-primary btn-full" form="checkout-form" type="submit">Hoàn tất đơn hàng</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="page-profile" class="page-section content-page" style="display: none;">
+      <div class="container">
+        <div class="page-header"><h1>Hồ sơ của tôi</h1></div>
+        <div class="profile-layout">
+          <aside class="profile-nav">
+            <a href="#" class="profile-nav-item active" data-target="tab-info">Thông tin tài khoản</a>
+            <a href="#" class="profile-nav-item" data-target="tab-orders">Lịch sử đơn hàng</a>
+          </aside>
+          <div class="profile-content">
+            <div id="tab-info" class="profile-tab-content active">
+              <form id="info-form">
+                <div class="form-group"><label>Tên đăng nhập</label><input type="text" id="profile-username" disabled></div>
+                <div class="form-group"><label>Họ và tên</label><input type="text" id="profile-name"></div>
+                <div class="form-group"><label>Email</label><input type="email" id="profile-email"></div>
+                <div class="form-group"><label>Số điện thoại</label><input type="tel" id="profile-phone"></div>
+                <div class="form-group"><label>Địa chỉ</label><input type="text" id="profile-address"></div>
+                <button type="submit" class="btn btn-primary">Cập nhật</button>
+              </form>
+            </div>
+            <div id="tab-orders" class="profile-tab-content">
+              <table class="orders-history-table">
+                <thead><tr><th>Mã ĐH</th><th>Ngày</th><th>Tổng tiền</th><th>Trạng thái</th><th>Chi tiết</th></tr></thead>
+                <tbody id="orders-history-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <section id="page-contact" class="page-section content-page" style="display: none;">
+        <div class="container">
+            <div class="page-header"><h1>Liên hệ</h1><div class="breadcrumbs"><a href="#/home">Trang chủ</a> / <span>Liên hệ</span></div></div>
+            <div class="contact-layout">
+                <div class="contact-form-container">
+                    <h3>Gửi tin nhắn</h3>
+                    <form id="contact-form">
+                        <div class="form-group"><label for="contact-name">Tên (*)</label><input type="text" id="contact-name" ></div>
+                        <div class="form-group"><label for="contact-email">Email (*)</label><input type="email" id="contact-email" ></div>
+                        <div class="form-group"><label for="contact-message">Tin nhắn (*)</label><textarea id="contact-message" rows="6" ></textarea></div>
+                        <button type="submit" class="btn btn-primary">Gửi tin nhắn</button>
+                    </form>
+                </div>
+                <div class="contact-info-container">
+                    <h3>Thông tin</h3>
+                    <ul class="contact-info-list">
+                        <li><i class="fas fa-map-marker-alt"></i><span>123 Đường ABC, Phường XYZ, Quận 1, TP. HCM</span></li>
+                        <li><i class="fas fa-phone"></i><span>0909.123.456</span></li>
+                        <li><i class="fas fa-envelope"></i><span>hotro@iconic.vn</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="page-faqs" class="page-section content-page" style="display: none;">
+        <div class="container">
+            <div class="page-header"><h1>FAQs</h1><div class="breadcrumbs"><a href="#/home">Trang chủ</a> / <span>FAQs</span></div></div>
+            <div class="faq-container">
+                <div class="faq-item"><details><summary>Làm thế nào để đặt hàng?</summary><p>...</p></details></div>
+                <div class="faq-item"><details><summary>Chính sách đổi trả?</summary><p>...</p></details></div>
+            </div>
+        </div>
+    </section>
+    
+       <section id="page-policy" class="page-section content-page" style="display: none;">
+        <div class="container">
+            <div class="page-header"><h1>Chính sách</h1><div class="breadcrumbs"><a href="#/home">Trang chủ</a> / <span>Chính sách</span></div></div>
+            <div class="policy-content">
+                <h3>Chính sách Đổi trả</h3>
+                
+                <h3>1. Thời gian</h3>
+                <p>Thời hạn cụ thể để khách hàng thực hiện đổi trả (ví dụ: 7 ngày, 15 ngày, 180 ngày) kể từ ngày mua hoặc ngày nhận hàng.</p>
+            
+                <h3>2. Điều kiện sản phẩm</h3>
+                <p>- Sản phẩm chưa qua sử dụng, chưa sửa chữa, còn nguyên vẹn như ban đầu.</p>
+                <p>- Không bị trầy xước, móp méo, ố vàng hoặc hư hỏng về hình thức.</p>
+                <p>- Còn đầy đủ bao bì, hộp, phụ kiện, tem nhãn và quà tặng kèm (nếu có).</p>
+                <p>- Được phép đổi size nhưng không được đổi mẫu, hoặc chỉ có thể đổi sản phẩm có giá trị tương đương hoặc cao hơn.</p>
+            
+                <h3>3. Giấy tờ và chứng từ</h3>
+                <p>- Phải có đủ các chứng từ kèm theo như hóa đơn mua hàng, phiếu bảo hành.</p>
+                <p>- Đối với hóa đơn VAT, có thể cần xuất hóa đơn hàng bán trả lại.</p>
+            
+                <h3>4. Chi phí</h3>
+                <p>- Chi phí vận chuyển có thể do khách hàng chịu toàn bộ hoặc một phần.</p>
+                <p>- Phí giao hàng ban đầu có thể không được hoàn lại.</p>
+            
+                <h3>5. Quy trình thực hiện</h3>
+                <p>- Thông báo yêu cầu đổi trả trong thời gian quy định.</p>
+                <p>- Thực hiện đổi trả theo các bước và điều kiện đã được đề ra.</p>
+                <p>- Mỗi sản phẩm chỉ được đổi một lần duy nhất.</p>
+            </div>
+        </div>
+    </section>
+  </main>
+  
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-left">
+        <h3>ICONIC</h3><p>Định hình xu hướng urban hiện đại.</p>
+        <div class="social-icons">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+      <div class="footer-right">
+        <div class="footer-links">
+          <h4>Cửa hàng</h4>
+          <a href="#/products">Sản phẩm</a>
+        </div>
+        <div class="footer-links">
+          <h4>Hỗ trợ</h4>
+          <a href="#/contact">Liên hệ</a>
+          <a href="#/faqs">FAQs</a>
+          <a href="#/policy">Chính sách</a>
+        </div>
+        <div class="footer-links">
+          <h4>Đăng ký</h4>
+          <p>Nhận thông tin mới nhất.</p>
+          <input type="email" placeholder="Email của bạn">
+          <button class="btn-subscribe">ĐĂNG KÝ</button>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom"><p>© 2025 ICONIC. All rights reserved.</p></div>
+  </footer>
+
+  <div id="auth-modal-overlay" class="modal-overlay hidden">
+    <div class="modal-content">
+      <button id="modal-close-btn" class="modal-close">&times;</button>
+      <div id="login-form">
+        <form id="form-login">
+          <h2>Đăng nhập</h2>
+          <p id="login-error" class="form-error"></p>
+          <div class="form-group"><label for="login-username">Tên đăng nhập (*)</label><input type="text" id="login-username" ></div>
+          <div class="form-group"><label for="login-password">Mật khẩu (*)</label><input type="password" id="login-password" ></div>
+          <button type="submit" class="btn btn-primary btn-full">Đăng nhập</button>
+          <p class="form-switch">Chưa có tài khoản? <a href="#" id="show-register">Đăng ký ngay</a></p>
+        </form>
+      </div>
+      <div id="register-form" style="display: none;">
+        <form id="form-register">
+          <h2>Đăng ký</h2>
+          <p id="register-error" class="form-error"></p>
+tôi cũng đã cập nhật cái require rồi
+         <div class="form-group"><label for="reg-username">Tên đăng nhập (*)</label><input type="text" id="reg-username" required></div>
+<div class="form-group"><label for="reg-password">Mật khẩu (*)</label><input type="password" id="reg-password" required></div>
+<div class="form-group"><label for="reg-fullname">Họ và tên</label><input type="text" id="reg-fullname"></div>
+<div class="form-group"><label for="reg-email">Email (*)</label><input type="email" id="reg-email" required></div>
+          <div class="form-group"><label for="reg-phone">Số điện thoại</label><input type="tel" id="reg-phone"></div>
+          <div class="form-group"><label for="reg-address">Địa chỉ</label><input type="text" id="reg-address"></div>
+          <button type="submit" class="btn btn-primary btn-full">Đăng ký</button>
+          <p class="form-switch">Đã có tài khoản? <a href="#" id="show-login">Đăng nhập ngay</a></p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+<script src="js/data.js?v=100"></script> 
+<script src="js/app.js?v=100"></script>
+</body>
+</html>

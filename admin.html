@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trang Quản Trị (QL Kho) - ICONIC</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/admin.css">
+ <script src="js/data.js?v=100"></script>
+</head>
+<body>
+    <script>
+        const loggedInUser = JSON.parse(sessionStorage.getItem('loggedInUser'));
+        if (!loggedInUser || loggedInUser.role !== 'admin') {
+            alert('Bạn không có quyền truy cập trang này!');
+            window.location.href = 'index.html';
+        }
+    </script>
+    <header class="header admin-header">
+        <div class="container">
+            <a href="index.html" class="logo">ICONIC (Admin)</a>
+            <div class="user-actions">
+                <span class="header-username" id="admin-welcome-name"></span>
+                <a href="#" id="logout-btn" class="btn btn-secondary">Đăng xuất</a>
+            </div>
+        </div>
+    </header>
+    <script>
+        if (loggedInUser) {
+            const adminName = loggedInUser.fullName || loggedInUser.username;
+            document.getElementById('admin-welcome-name').textContent = `Xin chào, ${adminName}`;
+        }
+    </script>
+    <main class="admin-page">
+        <div class="admin-container">
+            <aside class="admin-sidebar">
+                <nav class="admin-nav">
+                    <ul>
+                        <li><a href="#" class="admin-nav-item active" data-target="tab-dashboard">Tổng quan</a></li>
+                        <li><a href="#" class="admin-nav-item" data-target="tab-users">Quản lý Người dùng</a></li>
+                        <li><a href="#" class="admin-nav-item" data-target="tab-categories">Quản lý Loại sản phẩm</a></li>
+                        <li><a href="#" class="admin-nav-item" data-target="tab-products">Quản lý Sản phẩm</a></li>
+                        <li><a href="#" class="admin-nav-item" data-target="tab-import">Quản lý Nhập hàng (I.5)</a></li>
+                        <li><a href="#" class="admin-nav-item" data-target="tab-pricing">Quản lý Giá bán (I.6)</a></li>
+                        <li><a href="#" class="admin-nav-item" data-target="tab-inventory">Báo cáo Tồn kho (I.8)</a></li>
+                        <li><a href="#" class="admin-nav-item" data-target="tab-orders">Quản lý Đơn hàng (I.7)</a></li>
+                    </ul>
+                </nav>
+            </aside>
+            <section class="admin-content">
+                <div id="tab-dashboard" class="admin-tab-content active"><p>Chọn 1 mục bên trái.</p></div>
+                <div id="tab-users" class="admin-tab-content">
+                    <h2>Quản lý Người dùng</h2>
+                    <table id="users-table"><thead><tr><th>ID</th><th>Tên ĐN</th><th>Họ Tên</th><th>Email</th><th>Trạng thái</th><th>Hành động</th></tr></thead><tbody id="users-table-body"></tbody></table>
+                </div>
+                <div id="tab-categories" class="admin-tab-content">
+                    <h2>Quản lý Loại sản phẩm</h2>
+                    <div class="form-container">
+                        <h3>Thêm/Sửa Loại</h3>
+                        <form id="category-form">
+                            <input type="hidden" id="category-id">
+                            <div class="form-group"><label for="category-name">Tên loại (*)</label><input type="text" id="category-name"></div>
+                            <button type="submit" class="btn btn-primary">Lưu</button>
+                            <button type="button" id="cancel-edit-category" class="btn btn-secondary hidden">Hủy</button>
+                        </form>
+                    </div>
+                    <table id="categories-table"><thead><tr><th>ID</th><th>Tên loại</th><th>Hành động</th></tr></thead><tbody id="categories-table-body"></tbody></table>
+                </div>
+                <div id="tab-products" class="admin-tab-content">
+                    <h2>Quản lý Sản phẩm</h2>
+                    <div class="form-container">
+                        <h3>Thêm/Sửa Thông tin Sản phẩm</h3>
+                        <form id="product-form">
+                            <input type="hidden" id="product-id">
+                            <div class="form-group"><label for="product-name">Tên (*)</label><input type="text" id="product-name"></div>
+                            <div class="form-group"><label for="product-category">Loại (*)</label><select id="product-category"></select></div>
+                            <div class="form-group"><label for="product-image">Ảnh</label><input type="text" id="product-image"></div>
+                            <div class="form-group"><label for="product-description">Mô tả</label><textarea id="product-description" rows="3"></textarea></div>
+                            <button type="submit" class="btn btn-primary">Lưu</button>
+                            <button type="button" id="cancel-edit-product" class="btn btn-secondary hidden">Hủy</button>
+                        </form>
+                    </div>
+                    <table id="products-table">
+                        <thead><tr><th>ID</th><th>Ảnh</th><th>Tên</th><th>Loại</th><th>Giá vốn</th><th>Giá bán</th><th>Tồn kho</th><th>Hành động</th></tr></thead>
+                        <tbody id="products-table-body"></tbody>
+                    </table>
+                </div>
+                <div id="tab-import" class="admin-tab-content">
+                    <h2>Quản lý Nhập hàng (I.5)</h2>
+                    <div class="form-container">
+                        <h3>Tạo Phiếu Nhập Hàng Mới</h3>
+                        <form id="import-form">
+                            <div class="form-group"><label for="import-slip-date">Ngày nhập (*)</label><input type="datetime-local" id="import-slip-date"></div>
+                            <hr style="border-color: #333; margin: 20px 0;"><h4>Chi tiết phiếu nhập:</h4>
+                            <div id="import-items-container">
+                                <div class="import-item-row" id="import-item-template" style="display: none;">
+                                    <select class="import-product-select"></select>
+                                    <input type="number" class="import-quantity" placeholder="Số lượng" min="1"><input type="number" class="import-cost-price" placeholder="Giá nhập (vốn)" min="0">
+                                    <button type="button" class="remove-item-btn action-btn btn-delete">Xóa</button>
+                                </div>
+                                <div class="import-item-row">
+                                    <select class="import-product-select"></select>
+                                    <input type="number" class="import-quantity" placeholder="Số lượng" min="1"><input type="number" class="import-cost-price" placeholder="Giá nhập (vốn)" min="0">
+                                    <button type="button" class="remove-item-btn action-btn btn-delete" style="display: none;">Xóa</button>
+                                </div>
+                            </div>
+                            <button type="button" id="add-more-item-btn" class="btn btn-secondary" style="margin-top: 10px;">Thêm sản phẩm khác</button>
+                            <hr style="border-color: #333; margin: 20px 0;">
+                            <button type="submit" class="btn btn-primary">Lưu và Hoàn thành Phiếu Nhập</button>
+                        </form>
+                    </div>
+                    <h3>Lịch sử phiếu nhập</h3>
+                    <table id="completed-slips-table">
+                        <thead><tr><th>Mã Phiếu</th><th>Ngày tạo</th><th>Tổng SL</th><th>Tổng Vốn</th><th>Chi Tiết</th></tr></thead>
+                        <tbody id="completed-slips-body"></tbody>
+                    </table>
+                </div>
+                <div id="tab-pricing" class="admin-tab-content">
+                    <h2>Quản lý Giá bán (% Lợi nhuận) (I.6)</h2>
+                    <div class="form-container">
+                        <h3>Thêm/Sửa Luật Lợi Nhuận</h3>
+                        <form id="profit-form">
+                            <input type="hidden" id="profit-rule-id">
+                            <div class="form-group"><label for="profit-type">Áp dụng cho (*)</label><select id="profit-type"><option value="category">Loại sản phẩm</option><option value="product">Sản phẩm cụ thể</option></select></div>
+                            <div class="form-group" id="profit-category-group"><label for="profit-category-select">Chọn Loại sản phẩm (*)</label><select id="profit-category-select"></select></div>
+                            <div class="form-group" id="profit-product-group" style="display: none;"><label for="profit-product-select">Chọn Sản phẩm (*)</label><select id="profit-product-select"></select></div>
+                            <div class="form-group"><label for="profit-percent">Tỉ lệ Lợi nhuận (%) (*)</label><input type="number" id="profit-percent" placeholder="Ví dụ: 30 (cho 30%)" min="0"></div>
+                            <button type="submit" class="btn btn-primary">Lưu Luật</button>
+                            <button type="button" id="cancel-edit-profit" class="btn btn-secondary hidden">Hủy</button>
+                        </form>
+                    </div>
+                    <h3>Danh sách Luật Lợi Nhuận</h3>
+                    <table id="profit-rules-table">
+                        <thead><tr><th>Đối tượng</th><th>Tên</th><th>% Lợi nhuận</th><th>Hành động</th></tr></thead>
+                        <tbody id="profit-rules-body"></tbody>
+                    </table>
+                </div>
+                <div id="tab-inventory" class="admin-tab-content">
+                    <h2>Báo cáo Nhập - Xuất - Tồn (I.8)</h2>
+                    <div class="form-container">
+                        <h3>Bộ lọc báo cáo</h3>
+                        <form id="inventory-report-form">
+                            <div class="form-group"><label for="inventory-product-select">Chọn Sản phẩm (*)</label><select id="inventory-product-select"></select></div>
+                            <div class="form-group"><label for="inventory-start-date">Từ ngày</label><input type="date" id="inventory-start-date"></div>
+                            <div class="form-group"><label for="inventory-end-date">Đến ngày</label><input type="date" id="inventory-end-date"></div>
+                            <button type="submit" class="btn btn-primary">Xem Báo Cáo</button>
+                        </form>
+                    </div>
+                    <h3>Kết quả Báo cáo</h3>
+                    <div class="inventory-summary">
+                        <div class="summary-box"><h4>Tồn Đầu Kỳ</h4><span id="summary-opening-stock">0</span></div>
+                        <div class="summary-box"><h4>Tổng Nhập</h4><span id="summary-total-import">0</span></div>
+                        <div class="summary-box"><h4>Tổng Xuất</h4><span id="summary-total-export">0</span></div>
+                        <div class="summary-box highlight"><h4>Tồn Cuối Kỳ</h4><span id="summary-closing-stock">0</span></div>
+                    </div>
+                    <h4>Chi tiết giao dịch trong kỳ</h4>
+                    <table id="inventory-report-table">
+                        <thead><tr><th>Ngày</th><th>Mã Phiếu</th><th>Loại</th><th>Số lượng</th><th>Tồn tại thời điểm</th></tr></thead>
+                        <tbody id="inventory-report-body"></tbody>
+                    </table>
+                </div>
+                <div id="tab-orders" class="admin-tab-content">
+                    <h2>Quản lý Đơn hàng</h2>
+                    <table id="orders-table"><thead><tr><th>ID Đơn</th><th>Khách</th><th>Ngày đặt</th><th>Tổng tiền</th><th>Trạng thái</th><th>Hành động</th></tr></thead><tbody id="orders-table-body"></tbody></table>
+                </div>
+            </section>
+        </div>
+    </main>
+<script src="js/admin.js?v=100"></script></body>
+</html>
